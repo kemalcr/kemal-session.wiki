@@ -25,7 +25,7 @@ When a developer is using kemal-session, they're required to define the type to 
 | String  | string         |
 | Bool    | bool           |
 
-For each of the base types, four different methods need to be created. If any of the methods are missing from the implementation, you will get an error during compilation because `Session::Engine` is defined as an abstract class. `Session::Engine` requires these methods but its up to the engine itself how it will save the session data in the data store. The Redis kemal-session engine [has an example](https://github.com/neovintage/kemal-session-redis/blob/856f72411e170b0f8bd415b6f196fb311de1cba3/src/kemal-session-redis.cr#L10-L33) of how `.serialize` and `#unserialize` works.
+For each of the base types, four different methods need to be created. If any of the methods are missing from the implementation, you will get an error during compilation because `Session::Engine` is defined as an abstract class. `Session::Engine` requires these methods but its up to the engine itself how it will save the session data in the data store. 
 
 ```crystal
 def int(session_id : String, k: String, v : Int32)
@@ -47,9 +47,9 @@ end
 
 ## StorableObject Details
 
-One of the more unique types that have to be saved in the engine is StorableObject. `StorableObject` is an abstract type that used by the developer to define subclasses in which the instances are saved in session storage. The defined subclasses need to respond to two different methods, `#unserialize` and `.serialize`. When a StorableObject is serialized via the `.serialize` method, it returns a String and that then can be saved by the storage engine. The unserialize class method will recreate an instance of the object defined by the developer. 
+One of the more unique types that have to be saved in the engine is StorableObject. `StorableObject` is an abstract type that used by the developer to define subclasses in which the instances are saved in session storage. The defined subclasses need to respond to two different methods, `#unserialize` and `.serialize`. When a StorableObject is serialized via the `.serialize` method, it returns a String and that then can be saved by the storage engine. The unserialize class method will recreate an instance of the object defined by the developer. The Redis kemal-session engine [has an example](https://github.com/neovintage/kemal-session-redis/blob/856f72411e170b0f8bd415b6f196fb311de1cba3/src/kemal-session-redis.cr#L10-L33) of how `.serialize` and `#unserialize` works.
 
-The engine must respond to a set of `object` methods handle StorableObject:
+Just like the base types, StorableObject has a set of short-form method names. The engine must respond to a set of `object` methods to handle StorableObject:
 
 ```crystal
 def object(session_id : String, k: String, v : StorableObject)
