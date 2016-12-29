@@ -1,3 +1,5 @@
+## Initial Setup
+
 It is possible to create custom engines for kemal-session. To do so, you have to create a class that inherits from the abstract class `Session::Engine. This abstract class defines methods that your engine has to provide:
 
 ```crystal
@@ -11,6 +13,19 @@ def run_gc
 ```
 
 This method will be called by Session periodically to clean up old, unremoved sessions. The `FileSystemEngine` simply deletes the corresponding files, a database engine might need to remove entries from a table etc.
+
+## Session Base Types
+
+When a developer is using kemal-session, they're required to define the type to be saved in session storage. Currently, the types supported are Int32, Float64, String, and Bool. The raw type names (e.g. Int32) are not used to define the names of the methods. Instead, short form type names are used:
+
+| Type | Method Short Name |
++------+-------------------+
+| Int32 | int              |
+| Float64 | float          |
+| String  | string         |
+| Bool    | bool           |
+
+For each of the base types, four different methods need to be created. If any of the methods are missing from the implementation, you will get an error during compilation because `Session::Engine` is defined as an abstract class. `Session::Engine` requires these methods but its up to the engine itself how it will save the session data in the data store.
 
 ```crystal
 def int(session_id : String, k: String, v : Int32)
@@ -29,8 +44,6 @@ def ints(session_id : String) : Hash(String, Int32)
   # return a hash of k => v pairs for session session_id
 end
 ```
-
-All these methods have to be implemented for all supported data types (Int32, String, Bool, Float64, StorableObject). A database engine would have to read/write data to and from tables here.
 
 ## StorableObject Details
 
