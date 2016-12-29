@@ -19,13 +19,13 @@ This method will be called by Session periodically to clean up old, unremoved se
 When a developer is using kemal-session, they're required to define the type to be saved in session storage. Currently, the types supported are Int32, Float64, String, and Bool. The raw type names (e.g. Int32) are not used to define the names of the methods. Instead, short form type names are used:
 
 | Type | Method Short Name |
-+------+-------------------+
+|------|-------------------|
 | Int32 | int              |
 | Float64 | float          |
 | String  | string         |
 | Bool    | bool           |
 
-For each of the base types, four different methods need to be created. If any of the methods are missing from the implementation, you will get an error during compilation because `Session::Engine` is defined as an abstract class. `Session::Engine` requires these methods but its up to the engine itself how it will save the session data in the data store.
+For each of the base types, four different methods need to be created. If any of the methods are missing from the implementation, you will get an error during compilation because `Session::Engine` is defined as an abstract class. `Session::Engine` requires these methods but its up to the engine itself how it will save the session data in the data store. The Redis kemal-session engine [has an example](https://github.com/neovintage/kemal-session-redis/blob/856f72411e170b0f8bd415b6f196fb311de1cba3/src/kemal-session-redis.cr#L10-L33) of how `.serialize` and `#unserialize` works.
 
 ```crystal
 def int(session_id : String, k: String, v : Int32)
